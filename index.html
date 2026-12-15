@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiffany Rubio | Portfolio</title>
+
+    <!-- favicon -->
+     <link rel="icon" type="image/svg" href="assets/images/tiffy-logo.svg">
+    <!-- style -->
+     <link rel="stylesheet" href="style.css">
+     
+</head>
+
+<body class="home">
+
+    <!-- nav -->
+     <header id="navbar">
+
+         <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+            <!-- left nav links -->
+            <ul class="nav-links nav-left">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+            </ul>
+
+            <!-- logo -->
+             <a href="index.html" class="nav-logo">
+                <img src="assets/images/tiffy-logo2.svg" alt="Tiffany Logo">
+             </a>
+
+            <!-- right nav links -->
+             <ul class="nav-links nav-right">
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+             </ul>
+
+         </nav>
+
+        <a href="index.html" class="mobile-logo" aria-label="Tiffany Rubio home">
+            <img src="assets/images/tiffy-logo2.svg" alt="">
+        </a>
+
+        <!-- hamburger -->
+            <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+
+     </header>
+     <button class="nav-backdrop" id="nav-backdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
+
+    <main>
+
+        <!-- landing -->
+         <section id="landing">
+            <img src="assets/images/placeholder.jpeg" alt="Tiffany's image">
+            <img class="corner corner-top" src="assets/images/border-corner.svg" alt="">
+            <img class="corner corner-bottom" src="assets/images/border-corner.svg" alt="">
+
+            <!-- landing text -->
+             <div id="landing-text">
+
+                <h1>Welcome!</h1>
+                <p>My name is Tiffany Rubio, and I am a UI/UX and Brand Designer!</p>
+
+                <p><b>Education:</b> Currently majoring in Digital Media - Web & Interactive Design and minoring in Digital Arts at the University of Central Florida</p>
+                <p><b>Tools I Use: </b></p>
+                    <div id="tools">
+                        <img src="assets/images/icons/affinity-light.svg" alt="Affinity logo">
+                        <img src="assets/images/icons/illustrator-light.svg" alt="Adobe Illustrator logo">
+                        <img src="assets/images/icons/figma-light.svg" alt="Figma logo">
+                        <img src="assets/images/icons/vscode-light.svg" alt="VS Code logo">
+                        <img src="assets/images/icons/github-light.svg" alt="GitHub logo">                     
+                    </div>
+
+                <a href="contact.html" class="light-button">Get in Contact</a>
+
+             </div>
+
+
+         </section>
+
+
+         <!-- case studies display -->
+         <section id="studies">
+
+            <h1>Case Studies</h1>
+
+            <div id="case-studies">
+
+                <!-- whipfix -->
+                 <a href="case-studies/whipfix.html" class="study-card" aria-label="View Whip Fix case study">
+                    <img src="assets/images/placeholder.jpeg" alt="">
+                 </a>
+
+                <!-- project 2 -->
+                 <a href="case-studies/whipfix.html" class="study-card" aria-label="View project case study">
+                    <img src="assets/images/placeholder.jpeg" alt="">
+                    
+                 </a>
+
+                <!-- project 3 -->
+                 <a href="case-studies/whipfix.html" class="study-card" aria-label="View project case study">
+                    <img src="assets/images/placeholder.jpeg" alt="">
+                    
+                 </a>
+
+                <!-- project 4 -->
+                 <a href="case-studies/whipfix.html" class="study-card" aria-label="View project case study">
+                    <img src="assets/images/placeholder.jpeg" alt="">
+                    
+                 </a>
+
+            </div>
+
+            <!-- portfolio button -->
+            <a href="projects.html" class="pink-button">View all Projects</a>
+
+         </section>
+
+    </main>
+
+    <footer>
+        <a class="footer-logo" href="index.html"><img src="assets/images/tiffy-logo3.svg" alt="Tiffany Rubio"></a>
+        <div class="footer-links"><h2>Quick Links</h2><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></div>
+        <form class="footer-message" action="mailto:trubiodesign@gmail.com" method="post" enctype="text/plain">
+            <label for="footer-email">Send a Message</label>
+            <div><input id="footer-email" type="email" name="email" placeholder="Write an email..." required><button type="submit">Submit</button></div>
+        </form>
+        <a class="footer-email" href="mailto:trubiodesign@gmail.com">trubiodesign@gmail.com</a>
+        <p class="copyright">Tiffany Rubio | 2026</p>
+    </footer>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navigation = document.getElementById('site-navigation');
+        const backdrop = document.getElementById('nav-backdrop');
+        const setMenuOpen = (open) => {
+            navigation.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-visible', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+            hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        };
+        hamburger.addEventListener('click', () => setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true'));
+        backdrop.addEventListener('click', () => setMenuOpen(false));
+        navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        });
+    </script>
+    
+</body>
+
+</html>
