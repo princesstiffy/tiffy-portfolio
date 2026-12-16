@@ -133,24 +133,9 @@
         <a class="footer-email" href="mailto:trubiodesign@gmail.com">trubiodesign@gmail.com</a>
         <p class="copyright">Tiffany Rubio | 2026</p>
     </footer>
-    <script>
-        const hamburger = document.getElementById('hamburger');
-        const navigation = document.getElementById('site-navigation');
-        const backdrop = document.getElementById('nav-backdrop');
-        const setMenuOpen = (open) => {
-            navigation.classList.toggle('is-open', open);
-            backdrop.classList.toggle('is-visible', open);
-            hamburger.setAttribute('aria-expanded', String(open));
-            hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        };
-        hamburger.addEventListener('click', () => setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true'));
-        backdrop.addEventListener('click', () => setMenuOpen(false));
-        navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') setMenuOpen(false);
-        });
-    </script>
-    
+
+    <script src="script.js"></script>
+
 </body>
 
 </html>
